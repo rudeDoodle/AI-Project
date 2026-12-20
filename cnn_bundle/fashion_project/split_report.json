@@ -1,0 +1,84 @@
+{
+  "dataset": "Fashion-MNIST (Zalando Research)",
+  "image_shape": [
+    28,
+    28
+  ],
+  "channels": 1,
+  "num_classes": 10,
+  "class_names": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "seed": 42,
+  "split_fingerprint": "26d632676b1e7bf1",
+  "sizes": {
+    "train": 50000,
+    "val": 10000,
+    "test": 10000
+  },
+  "class_counts": {
+    "train": [
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000
+    ],
+    "val": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "test": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "normalization_train_only": {
+    "mean": 0.28627580404281616,
+    "std": 0.35318535566329956
+  },
+  "raw_file_checksums": {
+    "train-images-idx3-ubyte.gz": "ok",
+    "train-labels-idx1-ubyte.gz": "ok",
+    "t10k-images-idx3-ubyte.gz": "ok",
+    "t10k-labels-idx1-ubyte.gz": "ok"
+  },
+  "integrity_checks": {
+    "no_overlap_train_val": true,
+    "train_val_cover_official_train": true,
+    "sizes_50000_10000_10000": true,
+    "val_is_balanced": true,
+    "train_stratified": true,
+    "official_test_set_intact": true
+  }
+}

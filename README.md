@@ -37,11 +37,28 @@ python .\ml\verify_data.py
 | `ml/data/standard_scaler.joblib` | `StandardScaler` fitted on **train only** (for SVM/KNN/LogReg…) |
 | `ml/data/split_report.json` | Sizes, class counts, checksums, integrity-check results |
 | `figures/` | EDA figures for the report (sample grid, class distribution, mean images, pixel histogram, augmentation examples) |
-| `gui/` | - |
+| `gui/` | Streamlit ClosetAI app for running both trained models and managing a local clothing inventory |
 | `models/` | CNN and traditional ML models |
 | `results/` | Results from the CNN and traditional model separately |
 
 The raw download (`data/raw/`) is not included to keep the zip small. `preprocess.py` re-downloads it automatically if ever needed.
+
+## Run the GUI
+
+From the repository root, create and activate a virtual environment, install
+`requirements.txt`, then launch the app:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+streamlit run gui/app.py
+```
+
+The GUI loads the CNN checkpoint and traditional model from `models/`, along
+with their matching train-fitted normalization and scaler artifacts. If Windows
+Code Integrity blocks a scikit-learn extension, the CNN remains usable and the
+traditional-model error is shown in the app.
 
 ---
 

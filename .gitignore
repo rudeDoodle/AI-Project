@@ -1,0 +1,50 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data — large binaries, regenerable via ml/preprocess.py or the shared zip
+ml/data/
+data/
+*.npz
+*.npy
+*.idx
+*.gz
+
+# PyTorch checkpoints — track only the final CNN model, ignore intermediates
+*.pt
+*.pth
+checkpoints/
+runs/
+!models/cnn_model.pt
+
+# Joblib temp files — keep final .joblib, ignore temp
+*.joblib.tmp
+
+# Results — keep JSON + markdown, ignore derived plots
+results/*.png
+results/*.pdf
+
+# Environment / secrets
+.env
+.streamlit/secrets.toml
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

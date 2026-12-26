@@ -15,27 +15,31 @@ python -m venv venv
 source venv/bin/activate            # Windows: venv\Scripts\activate
 pip install -r requirements.txt     # for PyTorch, use the command from https://pytorch.org if you have a GPU
 
-# 2. confirm you have the team's split
-python verify_data.py
+# 2. confirm you have the team's split (this command format is for Windows)
+python .\ml\verify_data.py
 ```
 
 `verify_data.py` must end with **"All good – you can train."** and print the fingerprint **`26d632676b1e7bf1`**. If the fingerprint differs, re-extract the zip – do not train.
 
 ---
 
-## 2. What is in the folder
+## 2. What is in the repo
 
 | Path | What it is |
 |---|---|
-| `data_utils.py` | **Use this.** Loaders for scikit-learn and PyTorch, GUI image preprocessing, seed helper |
-| `preprocess.py` | The script that produced everything (download → split → fit scalers → figures). Only re-run if the data folder is lost |
-| `verify_data.py` | Sanity check that your copy matches the team split |
-| `data/processed/fashion_mnist_split.npz` | The split: `X_train/y_train` (50,000), `X_val/y_val` (10,000), `X_test/y_test` (10,000), uint8 images 28×28 |
-| `data/processed/split_indices.npz` | Indices of the train/val images inside the official 60k training set (for the report / audit) |
-| `data/processed/normalization.json` | Pixel mean/std computed on **train only** (for the CNN) |
-| `data/processed/standard_scaler.joblib` | `StandardScaler` fitted on **train only** (for SVM/KNN/LogReg…) |
-| `data/processed/split_report.json` | Sizes, class counts, checksums, integrity-check results |
+| `ml/data_utils.py` | **Use this.** Loaders for scikit-learn and PyTorch, GUI image preprocessing, seed helper |
+| `ml/preprocess.py` | The script that produced everything (download → split → fit scalers → figures). Only re-run if the data folder is lost |
+| `ml/verify_data.py` | Sanity check that your copy matches the team split |
+| `ml/data/` | Data related to the preprocessing |
+| `ml/data/fashion_mnist_split.npz` | The split: `X_train/y_train` (50,000), `X_val/y_val` (10,000), `X_test/y_test` (10,000), uint8 images 28×28 |
+| `ml/data/split_indices.npz` | Indices of the train/val images inside the official 60k training set (for the report / audit) |
+| `ml/data/normalization.json` | Pixel mean/std computed on **train only** (for the CNN) |
+| `ml/data/standard_scaler.joblib` | `StandardScaler` fitted on **train only** (for SVM/KNN/LogReg…) |
+| `ml/data/split_report.json` | Sizes, class counts, checksums, integrity-check results |
 | `figures/` | EDA figures for the report (sample grid, class distribution, mean images, pixel histogram, augmentation examples) |
+| `gui/` | - |
+| `models/` | CNN and traditional ML models |
+| `results/` | Results from the CNN and traditional model separately |
 
 The raw download (`data/raw/`) is not included to keep the zip small. `preprocess.py` re-downloads it automatically if ever needed.
 

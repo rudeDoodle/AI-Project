@@ -7,4 +7,5 @@ pillow>=10.0
 torch>=2.1
 # GUI (Inthuja / Saikhan) - pick ONE
 streamlit>=1.30
+pandas>=2.0
 # PyQt5 or Tkinter are alternatives; Tkinter ships with Python

@@ -38,6 +38,7 @@ results/*.pdf
 # Environment / secrets
 .env
 .streamlit/secrets.toml
+gui/closet_inventory.sqlite3
 
 # IDE / editor
 .vscode/

@@ -60,6 +60,29 @@ with their matching train-fitted normalization and scaler artifacts. If Windows
 Code Integrity blocks a scikit-learn extension, the CNN remains usable and the
 traditional-model error is shown in the app.
 
+### Current CNN checkpoint and report results
+
+The GUI uses `models/cnn_strict_no_tta.pt`, a separately trained improved CNN.
+Its matching architecture is in `ml/cnn_improved.py`; the original baseline
+checkpoint and architecture remain available as `models/cnn_fashion_mnist.pt`
+and `ml/cnn.py`. The strict run used training-only augmentation and no
+test-time augmentation for validation or final testing.
+
+On the shared 50,000/10,000/10,000 split (fingerprint
+`26d632676b1e7bf1`), the strict CNN selected epoch 59 of 60 using validation
+accuracy (95.18%) and achieved 94.63% test accuracy and 94.61% macro-F1. The
+validation-selected PCA-RBF SVM achieved 89.18% test accuracy and 89.13%
+macro-F1 on that split. Detailed metrics are in
+`results/cnn_strict_no_tta.json` and `results/traditional_metrics.json`;
+learning curves and confusion matrices are in `figures/`. A report-ready
+abstract, methodology, results summary, and expanded discussion are in
+`REPORT_DRAFT.md`.
+
+The CNN inference path was smoke-tested with the strict checkpoint. The
+traditional model's stored test metrics are available, but its runtime GUI
+inference remains unverified in environments where Windows Code Integrity
+blocks the required scikit-learn extension.
+
 ---
 
 ## 3. Dataset information (for the submission's "Dataset Information" item)

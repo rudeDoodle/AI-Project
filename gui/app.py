@@ -12,13 +12,13 @@ import streamlit as st
 import torch
 from PIL import Image
 
-from ml.cnn import FashionCNN
+from ml.cnn_improved import FashionCNN
 from ml.data_utils import CLASS_NAMES
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
 DB_PATH = Path(__file__).resolve().with_name("closet_inventory.sqlite3")
-CNN_PATH = MODELS / "cnn_fashion_mnist.pt"
+CNN_PATH = MODELS / "cnn_strict_no_tta.pt"
 ML_PATH = MODELS / "traditional_model.joblib"
 SCALER_PATH = MODELS / "standard_scaler.joblib"
 NORMALIZATION_PATH = MODELS / "normalization.json"
@@ -141,7 +141,9 @@ def delete_garment(item_id):
 def load_cnn():
     if not CNN_PATH.is_file():
         raise FileNotFoundError(f"CNN checkpoint not found: {CNN_PATH}")
-    model = FashionCNN(num_classes=len(CLASS_NAMES), n_blocks=3, use_bn=True, dropout=0.4)
+    model = FashionCNN(
+        num_classes=len(CLASS_NAMES), n_blocks=3, use_bn=True, dropout=0.25
+    )
     state = torch.load(CNN_PATH, map_location="cpu", weights_only=True)
     model.load_state_dict(state)
     model.eval()

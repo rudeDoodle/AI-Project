@@ -23,58 +23,49 @@ ML_PATH = MODELS / "traditional_model.joblib"
 SCALER_PATH = MODELS / "standard_scaler.joblib"
 NORMALIZATION_PATH = MODELS / "normalization.json"
 
-st.set_page_config(page_title="ClosetAI", page_icon="👚", layout="wide")
+st.set_page_config(page_title="WardrobeAI", page_icon="👚", layout="wide")
 
-PINK_BG = "#fff8fa"
-PINK_SOFT = "#f4dce5"
-PINK_DARK = "#32101f"
+PINK_BG = "#ffe4ec"
+PINK_SOFT = "#ffd1df"
+PINK_DARK = "#5c0a2e"
 
 st.markdown(f"""
 <style>
     .stApp, .stApp header, [data-testid="stBottom"] {{ background: {PINK_BG}; }}
     [data-testid="stSidebar"] {{ background: {PINK_SOFT}; }}
-    .stApp {{ color: {PINK_DARK}; }}
-    .stApp :is(h1, h2, h3, h4, p, label, li, th, td, small, [data-testid="stCaptionContainer"]),
+    .stApp, .stApp :is(h1, h2, h3, h4, p, label, input, div, li, th, td, small),
     [data-baseweb="popover"] * {{
         font-family: "Times New Roman", Times, serif !important;
         color: {PINK_DARK} !important;
     }}
-    [data-testid="stAlert"] {{
-        background: #fff0f2 !important;
-        border: 1px solid #8a2635 !important;
-    }}
+    [data-testid="stAlert"],
     [data-testid="stAlert"] [data-testid="stAlertContainer"] {{
         background: #fff0f2 !important;
+        border: 1px solid {PINK_DARK} !important;
     }}
     [data-testid="stAlert"] [data-testid="stAlertContainer"] * {{
         color: {PINK_DARK} !important;
+        -webkit-text-fill-color: {PINK_DARK} !important;
     }}
-    .stApp button, [data-baseweb="select"] > div, [data-testid="stFileUploaderDropzone"] {{
-        background: #ffffff !important;
-        border-color: {PINK_DARK} !important;
-        color: {PINK_DARK} !important;
-    }}
-    [data-testid="stFileUploaderDropzone"] * {{
-        color: {PINK_DARK} !important;
-    }}
+    .stApp button, [data-baseweb="select"] > div, [data-testid="stFileUploaderDropzone"],
     [data-baseweb="popover"] ul, [data-baseweb="popover"] li {{
-        background: #ffffff !important;
+        background: {PINK_SOFT} !important;
+        border-color: {PINK_DARK} !important;
         color: {PINK_DARK} !important;
     }}
     .stApp button[kind="primary"], .stApp [data-testid="stBaseButton-primary"] {{
         background: {PINK_DARK} !important;
         border-color: {PINK_DARK} !important;
     }}
-    .stApp button[kind="primary"] * , .stApp [data-testid="stBaseButton-primary"] * {{
+    .stApp button[kind="primary"] *, .stApp [data-testid="stBaseButton-primary"] * {{
         color: white !important;
     }}
     div.stButton > button {{ border-radius: 12px; min-height: 3rem; font-weight: 700; }}
-    .hero {{ padding: 1.5rem 1.8rem; border-radius: 18px; background: #ffffff; border: 1px solid {PINK_DARK}; }}
-    [data-testid="stMetricValue"], [data-testid="stMetricLabel"],
-    [data-testid="stTable"], [data-testid="stDataFrame"] {{
-        color: {PINK_DARK} !important;
+    .stApp button[kind="primary"], .stApp button[kind="primary"] *,
+    .stApp [data-testid="stBaseButton-primary"], .stApp [data-testid="stBaseButton-primary"] * {{
+        color: white !important;
+        -webkit-text-fill-color: white !important;
     }}
-    [data-testid="stTable"] {{ background: #ffffff; }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -385,42 +376,29 @@ def upload_page():
 
 
 def home_page():
-    st.markdown("""
-    <div class="hero">
-      <h1>ClosetAI</h1>
-      <p>Your smart wardrobe · Recognize, organize and understand your clothes.</p>
-    </div>
-    """, unsafe_allow_html=True)
-    st.write("")
-    data = get_inventory()
-    st.caption(f"Your wardrobe currently contains **{len(data)}** saved item(s).")
-    first, second, third = st.columns(3)
-    first.button(
-        "📷  Upload image", use_container_width=True, type="primary",
-        on_click=go_to, args=("Upload image",),
+    st.title("WardrobeAI")
+    buttons = (
+        ("Home", "Home"),
+        ("Upload image", "Upload image"),
+        ("Check inventory", "Inventory"),
+        ("Stats", "Statistics"),
     )
-    second.button(
-        "👚  Check inventory", use_container_width=True,
-        on_click=go_to, args=("Inventory",),
-    )
-    third.button(
-        "📊  Check stats", use_container_width=True,
-        on_click=go_to, args=("Statistics",),
-    )
-    st.write("")
-    st.image(
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400",
-        use_container_width=True,
-    )
-    st.caption("Upload a clothing photo, save the recognized item, and build your digital wardrobe.")
+    for column, (name, target) in zip(st.columns(4), buttons):
+        column.button(
+            name,
+            key=f"home_{target}",
+            on_click=go_to,
+            args=(target,),
+            type="primary",
+            use_container_width=True,
+        )
 
 
 if "page" not in st.session_state:
     st.session_state.page = "Home"
 
 with st.sidebar:
-    st.title("ClosetAI")
-    st.caption("WARDROBE ASSISTANT")
+    st.title("WardrobeAI")
     for name, target in (
         ("Home", "Home"),
         ("Upload image", "Upload image"),

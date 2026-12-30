@@ -27,6 +27,7 @@ data/
 checkpoints/
 runs/
 !models/cnn_model.pt
+!models/cnn_strict_no_tta.pt
 
 # Joblib temp files — keep final .joblib, ignore temp
 *.joblib.tmp

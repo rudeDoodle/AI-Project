@@ -96,8 +96,11 @@ accuracy (95.18%) and achieved 94.63% test accuracy and 94.61% macro-F1. The
 validation-selected PCA-RBF SVM achieved 89.18% test accuracy and 89.13%
 macro-F1 on that split. Detailed metrics are in
 `results/cnn_strict_no_tta.json` and `results/traditional_metrics.json`;
-learning curves and confusion matrices are in `figures/`. Report prose is
-maintained separately from this repository.
+the CNN learning curves are in `figures/curves_cnn_strict_no_tta.png`, and the
+test confusion matrices for the CNN and SVM are
+`figures/confusion_cnn_strict_no_tta.png` and
+`figures/confusion_svm_test.png`. Report prose is maintained separately from
+this repository.
 
 The CNN inference path was smoke-tested with the strict checkpoint. The
 traditional model's stored test metrics are available, but its runtime GUI
